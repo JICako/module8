@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IntellectCS — Интеллектуалды тренажёр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ LOADER ═══════════════════════════════ -->
+  <div id="page-loader">
+    <div class="loader-ring"></div>
+    <div class="loader-text">IntellectCS</div>
+  </div>
+
+  <!-- ═══════════════════════════════ NAV ═════════════════════════════════ -->
+  <nav id="main-nav" class="hidden">
+    <div class="nav-brand">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-name">IntellectCS</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" data-section="home">Басты бет</button>
+      <button class="nav-btn" data-section="practice">Жаттығу</button>
+      <button class="nav-btn" data-section="exam">Емтихан</button>
+      <button class="nav-btn" data-section="analytics">Аналитика</button>
+    </div>
+    <div class="nav-user">
+      <div class="xp-badge">
+        <span id="nav-level">Lv.1</span>
+        <div class="xp-mini-bar"><div id="nav-xp-fill"></div></div>
+      </div>
+      <span id="nav-xp-text">0 XP</span>
+    </div>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════ MOBILE MENU ══════════════════════ -->
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="nav-btn" data-section="home">Басты бет</button>
+    <button class="nav-btn" data-section="practice">Жаттығу</button>
+    <button class="nav-btn" data-section="exam">Емтихан</button>
+    <button class="nav-btn" data-section="analytics">Аналитика</button>
+  </div>
+
+  <!-- ═══════════════════════════════ SECTIONS ════════════════════════ -->
+  <main id="app">
+
+    <!-- ─────────────── HOME ─────────────── -->
+    <section id="section-home" class="section active">
+      <div class="home-grid">
+        <div class="home-hero">
+          <div class="hero-tag">v2.0 · Интеллектуалды жүйе</div>
+          <h1 class="hero-title">
+            <span class="line1">Информатика</span>
+            <span class="line2">тренажёры</span>
+          </h1>
+          <p class="hero-desc">
+            Адаптивті оқыту алгоритмі арқылы сіздің деңгейіңізге бейімделген тапсырмалар. Диагностика → Бейімдеу → Өсу.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="start-diag-btn">
+              <span>Диагностиканы бастау</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <button class="btn-ghost" id="quick-practice-btn">Жылдам жаттығу</button>
+          </div>
+        </div>
+
+        <div class="home-stats-panel">
+          <div class="stats-header">Сіздің прогресіңіз</div>
+          <div class="profile-card">
+            <div class="profile-avatar" id="profile-avatar">?</div>
+            <div class="profile-info">
+              <div class="profile-level" id="profile-level-text">Деңгей анықталмаған</div>
+              <div class="profile-xp" id="profile-xp-full">0 / 100 XP</div>
+            </div>
+          </div>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar"><div id="home-xp-fill"></div></div>
+            <span id="home-level-label">Level 1</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="stat-correct">0</div>
+              <div class="stat-label">Дұрыс</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-wrong">0</div>
+              <div class="stat-label">Қате</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-streak">0</div>
+              <div class="stat-label">Серия 🔥</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-total">0</div>
+              <div class="stat-label">Барлығы</div>
+            </div>
+          </div>
+          <div class="achievements-row" id="achievements-row">
+            <!-- динамически -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modules -->
+      <div class="modules-section">
+        <h2 class="section-title">Тақырыптар бойынша тесттер</h2>
+        <div class="modules-grid">
+          <div class="module-card" data-topic="algorithms">
+            <div class="module-icon">⚙️</div>
+            <div class="module-name">Алгоритмдер</div>
+            <div class="module-bar"><div class="module-fill" id="fill-algorithms"></div></div>
+          </div>
+          <div class="module-card" data-topic="logic">
+            <div class="module-icon">🧠</div>
+            <div class="module-name">Логика</div>
+            <div class="module-bar"><div class="module-fill" id="fill-logic"></div></div>
+          </div>
+          <div class="module-card" data-topic="python">
+            <div class="module-icon">🐍</div>
+            <div class="module-name">Python</div>
+            <div class="module-bar"><div class="module-fill" id="fill-python"></div></div>
+          </div>
+          <div class="module-card" data-topic="databases">
+            <div class="module-icon">🗄️</div>
+            <div class="module-name">Деректер қоры</div>
+            <div class="module-bar"><div class="module-fill" id="fill-databases"></div></div>
+          </div>
+          <div class="module-card" data-topic="security">
+            <div class="module-icon">🔐</div>
+            <div class="module-name">Ақпараттық қауіпсіздік</div>
+            <div class="module-bar"><div class="module-fill" id="fill-security"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────── DIAGNOSTIC ─────────────── -->
+    <section id="section-diagnostic" class="section">
+      <div class="quiz-container">
+        <div class="quiz-header">
+          <div class="quiz-title-row">
+            <span class="quiz-label">ДИАГНОСТИКА</span>
+            <span class="quiz-progress-txt" id="diag-progress-txt">1 / 8</span>
+          </div>
+          <div class="progress-bar-outer"><div class="progress-bar-inner" id="diag-progress-bar"></div></div>
+          <div class="quiz-timer-row">
+            <span class="timer-icon">⏱</span>
+            <span id="diag-timer">0.0 с</span>
+            <span class="topic-badge" id="diag-topic-badge">Алгоритмдер</span>
+          </div>
+        </div>
+        <div class="question-card" id="diag-question-card">
+          <div class="question-text" id="diag-question-text">Жүктелуде...</div>
+          <div class="options-grid" id="diag-options"></div>
+          <!-- code/trueFalse types rendered dynamically -->
+        </div>
+        <div class="answer-feedback hidden" id="diag-feedback">
+          <div class="feedback-icon" id="diag-feedback-icon"></div>
+          <div class="feedback-text" id="diag-feedback-text"></div>
+          <button class="btn-primary btn-next" id="diag-next-btn">Келесі →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────── DIAGNOSTIC RESULT ─────────────── -->
+    <section id="section-diag-result" class="section">
+      <div class="result-container">
+        <div class="result-badge" id="result-badge">⚡</div>
+        <h2 class="result-title" id="result-title">Intermediate</h2>
+        <p class="result-desc" id="result-desc">Сіздің деңгейіңіз анықталды</p>
+        <div class="result-stats-grid" id="result-stats-grid"></div>
+        <div class="recommendation-card" id="recommendation-card"></div>
+        <div class="result-actions">
+          <button class="btn-primary" id="go-practice-btn">Жаттығуды бастау</button>
+          <button class="btn-ghost" id="go-home-from-result">Басты бетке</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────── PRACTICE ─────────────── -->
+    <section id="section-practice" class="section">
+      <div class="quiz-container">
+        <div class="quiz-header">
+          <div class="quiz-title-row">
+            <span class="quiz-label">ЖАТТЫҒУ</span>
+            <div class="difficulty-badge" id="practice-diff-badge">Intermediate</div>
+          </div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="practice-progress-bar"></div>
+          </div>
+          <div class="quiz-timer-row">
+            <span class="timer-icon">⏱</span>
+            <span id="practice-timer">0.0 с</span>
+            <span class="topic-badge" id="practice-topic-badge">Python</span>
+            <span class="streak-badge" id="practice-streak">🔥 0</span>
+          </div>
+        </div>
+
+        <div class="question-card" id="practice-question-card">
+          <div class="question-type-label" id="practice-type-label">MCQ</div>
+          <div class="question-text" id="practice-question-text">Жүктелуде...</div>
+          <div id="practice-answer-area"></div>
+        </div>
+
+        <div class="answer-feedback hidden" id="practice-feedback">
+          <div class="feedback-icon" id="practice-feedback-icon"></div>
+          <div class="feedback-text" id="practice-feedback-text"></div>
+          <div class="xp-gain" id="practice-xp-gain"></div>
+          <button class="btn-primary btn-next" id="practice-next-btn">Келесі →</button>
+        </div>
+
+        <div class="practice-controls">
+          <button class="btn-ghost btn-sm" id="skip-question-btn">Өткізіп жіберу</button>
+          <button class="btn-ghost btn-sm" id="change-topic-btn">Тақырыпты өзгерту</button>
+        </div>
+      </div>
+
+      <!-- Topic Selector Modal -->
+      <div class="modal-overlay hidden" id="topic-modal">
+        <div class="modal-box">
+          <h3>Тақырыпты таңдаңыз</h3>
+          <div class="topic-btns">
+            <button class="topic-select-btn" data-topic="algorithms">⚙️ Алгоритмдер</button>
+            <button class="topic-select-btn" data-topic="logic">🧠 Логика</button>
+            <button class="topic-select-btn" data-topic="python">🐍 Python</button>
+            <button class="topic-select-btn" data-topic="databases">🗄️ Деректер қоры</button>
+            <button class="topic-select-btn" data-topic="security">🔐 Қауіпсіздік</button>
+            <button class="topic-select-btn" data-topic="random">🎲 Кездейсоқ</button>
+          </div>
+          <button class="btn-ghost" id="close-topic-modal">Жабу</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────── EXAM ─────────────── -->
+    <section id="section-exam" class="section">
+      <!-- Exam Start Screen -->
+      <div id="exam-start-screen">
+        <div class="exam-intro-card">
+          <div class="exam-icon">📋</div>
+          <h2>Емтихан режимі</h2>
+          <p>10 сұрақ · Уақыт шегі: 15 минут · Барлық тақырыптар</p>
+          <ul class="exam-rules">
+            <li>✔ Сұрақтарды өткізуге болмайды</li>
+            <li>✔ Уақыт аяқталса — автоматты аяқталу</li>
+            <li>✔ Нәтиже аналитикаға сақталады</li>
+          </ul>
+          <button class="btn-primary" id="start-exam-btn">Емтиханды бастау</button>
+        </div>
+      </div>
+
+      <!-- Exam In Progress -->
+      <div id="exam-in-progress" class="hidden">
+        <div class="quiz-container">
+          <div class="quiz-header">
+            <div class="quiz-title-row">
+              <span class="quiz-label">ЕМТИХАН</span>
+              <div class="exam-timer-display" id="exam-countdown">15:00</div>
+            </div>
+            <div class="progress-bar-outer">
+              <div class="progress-bar-inner" id="exam-progress-bar"></div>
+            </div>
+            <div class="quiz-timer-row">
+              <span id="exam-q-counter">1 / 10</span>
+              <span class="topic-badge" id="exam-topic-badge">—</span>
+            </div>
+          </div>
+          <div class="question-card" id="exam-question-card">
+            <div class="question-text" id="exam-question-text">...</div>
+            <div id="exam-answer-area"></div>
+          </div>
+          <div class="answer-feedback hidden" id="exam-feedback">
+            <div class="feedback-icon" id="exam-feedback-icon"></div>
+            <div class="feedback-text" id="exam-feedback-text"></div>
+            <button class="btn-primary btn-next" id="exam-next-btn">Келесі →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Result -->
+      <div id="exam-result-screen" class="hidden">
+        <div class="result-container">
+          <div class="result-badge" id="exam-result-badge">🏆</div>
+          <h2 class="result-title" id="exam-score-title">75%</h2>
+          <p class="result-desc" id="exam-score-desc">Жақсы нәтиже!</p>
+          <div class="result-stats-grid" id="exam-result-grid"></div>
+          <div class="exam-review-list" id="exam-review-list"></div>
+          <div class="result-actions">
+            <button class="btn-primary" id="retry-exam-btn">Қайталау</button>
+            <button class="btn-ghost" id="exam-to-home">Басты бетке</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────── ANALYTICS ─────────────── -->
+    <section id="section-analytics" class="section">
+      <div class="analytics-container">
+        <h2 class="section-title">Аналитика</h2>
+
+        <div class="analytics-top-grid">
+          <div class="analytics-card accent-card">
+            <div class="a-label">Жалпы сұрақтар</div>
+            <div class="a-value" id="a-total">0</div>
+          </div>
+          <div class="analytics-card">
+            <div class="a-label">Дұрыс жауаптар</div>
+            <div class="a-value green" id="a-correct">0</div>
+          </div>
+          <div class="analytics-card">
+            <div class="a-label">Қате жауаптар</div>
+            <div class="a-value red" id="a-wrong">0</div>
+          </div>
+          <div class="analytics-card">
+            <div class="a-label">Орташа уақыт</div>
+            <div class="a-value" id="a-avg-time">0.0 с</div>
+          </div>
+          <div class="analytics-card">
+            <div class="a-label">Ең жоғары серия</div>
+            <div class="a-value" id="a-best-streak">0 🔥</div>
+          </div>
+          <div class="analytics-card warn-card">
+            <div class="a-label">Ең әлсіз тақырып</div>
+            <div class="a-value" id="a-weak-topic">—</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-title">Тақырыптар бойынша нәтиже</div>
+            <canvas id="chart-topics" height="220"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Дұрыс / Қате</div>
+            <canvas id="chart-ratio" height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="achievements-full">
+          <h3 class="section-title" style="font-size:1.1rem">Жетістіктер</h3>
+          <div class="achievements-grid" id="achievements-grid-full"></div>
+        </div>
+
+        <div style="text-align:center;margin-top:2rem">
+          <button class="btn-ghost btn-danger" id="reset-progress-btn">Прогресті тазалау</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
