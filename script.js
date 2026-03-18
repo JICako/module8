@@ -1120,10 +1120,10 @@ function renderCharts() {
   const correctData = topics.map(t => STATE.topicCorrect[t] || 0);
   const wrongData   = topics.map(t => STATE.topicWrong[t]   || 0);
 
-  const ctxT = $('chart-topics')?.getContext('2d');
-  if (ctxT) {
-    if (chartTopics) chartTopics.destroy();
-    chartTopics = new Chart(ctxT, {
+  const canvasT = $('chart-topics');
+  if (canvasT) {
+    if (chartTopics) { chartTopics.destroy(); chartTopics = null; }
+    chartTopics = new Chart(canvasT, {
       type: 'bar',
       data: {
         labels,
@@ -1133,7 +1133,9 @@ function renderCharts() {
         ],
       },
       options: {
-        responsive: true, maintainAspectRatio: false,
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
         plugins: { legend: { labels: { color:'#8896b3', font:{family:'Space Mono',size:10} } } },
         scales: {
           x: { ticks: { color:'#8896b3', font:{size:9} }, grid: { color:'rgba(255,255,255,0.05)' } },
@@ -1144,12 +1146,12 @@ function renderCharts() {
   }
 
   // Ratio donut
-  const ctxR = $('chart-ratio')?.getContext('2d');
-  if (ctxR) {
-    if (chartRatio) chartRatio.destroy();
+  const canvasR = $('chart-ratio');
+  if (canvasR) {
+    if (chartRatio) { chartRatio.destroy(); chartRatio = null; }
     const c = STATE.totalCorrect || 0;
     const w = STATE.totalWrong   || 0;
-    chartRatio = new Chart(ctxR, {
+    chartRatio = new Chart(canvasR, {
       type: 'doughnut',
       data: {
         labels: ['Дұрыс', 'Қате'],
@@ -1160,7 +1162,9 @@ function renderCharts() {
         }],
       },
       options: {
-        responsive: true, maintainAspectRatio: false,
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
         plugins: {
           legend: { position:'bottom', labels: { color:'#8896b3', font:{family:'Space Mono',size:10}, padding:12 } },
         },
